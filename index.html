@@ -31,6 +31,11 @@ document.addEventListener('click', function (e) {
   if (a) fbq('track', 'Contact');
 });
 document.addEventListener('submit', function () { fbq('track', 'Lead'); });
+var _wo = window.open;
+window.open = function (u) {
+  try { if (/wa\.me|whatsapp/i.test(String(u))) fbq('track', 'Contact'); } catch (e) {}
+  return _wo.apply(window, arguments);
+};
 </script>
 <noscript><img height="1" width="1" style="display:none"
 src="https://www.facebook.com/tr?id=2051184622210445&ev=PageView&noscript=1"
